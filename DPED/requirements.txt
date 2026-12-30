@@ -1,0 +1,11 @@
+# Student and analysis packages for Python 3.8.x.
+# Install the CUDA build of torch==2.2.1 before installing these packages.
+# Install the compatible Mamba extensions separately as described in README.md.
+torch==2.2.1
+recbole==1.2.1
+numpy==1.24.4
+scipy==1.10.1
+pandas==2.0.3
+PyYAML>=6.0,<7
+matplotlib==3.7.5
+

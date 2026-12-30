@@ -1,0 +1,35 @@
+gpu_id: 0
+seed: 2020
+data_path: dataset/
+USER_ID_FIELD: session_id
+ITEM_ID_FIELD: item_id
+load_col: null
+benchmark_filename: [train, valid, test]
+alias_of_item_id: [item_id_list]
+n_layers: 2
+n_heads: 2
+hidden_size: 64
+inner_size: 256
+hidden_dropout_prob: 0.5
+attn_dropout_prob: 0.5
+hidden_act: 'gelu'
+layer_norm_eps: 1e-12
+initializer_range: 0.02
+mask_ratio: 0.2
+loss_type: 'CE'
+enable_hg: 1
+enable_ms: 1
+neg_sampling: null
+MAX_ITEM_LIST_LENGTH: 200
+train_batch_size: 64
+eval_batch_size: 128
+hyper_len: 6
+scales: [10, 4, 20]
+topk: [10]
+metrics: [Hit, NDCG, MRR]
+valid_metric: NDCG@10
+customized_eval: 0
+eval_args:
+  mode: full
+  order: TO
+epochs: 60

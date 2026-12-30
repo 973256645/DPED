@@ -1,0 +1,55 @@
+# RecBole 1.2.1 — LightSANs teacher config for the pre-split ML-1M files.
+# Supply dataset, seed and gpu_id from run_recbole/config_dict.
+
+data_path: ./dataset/
+field_separator: "\t"
+seq_separator: " "
+
+USER_ID_FIELD: session_id
+ITEM_ID_FIELD: item_id
+ITEM_LIST_LENGTH_FIELD: item_length
+LIST_SUFFIX: _list
+
+# Must match prepare_ml1m_inter.py --max_seq_length 200.
+MAX_ITEM_LIST_LENGTH: 200
+
+# ML-1M is single-behavior and therefore has no item_type_list column.
+load_col:
+  inter: [session_id, item_id_list, item_id]
+alias_of_item_id: [item_id_list]
+benchmark_filename: [train, valid, test]
+
+train_neg_sample_args: null
+eval_args:
+  order: TO
+  mode: full
+metrics: [Recall, MRR, NDCG, Hit]
+topk: [5, 10, 20, 50]
+valid_metric: NDCG@10
+valid_metric_bigger: true
+
+epochs: 200
+train_batch_size: 256
+eval_batch_size: 256
+learner: adam
+learning_rate: 0.001
+weight_decay: 0.0
+eval_step: 1
+stopping_step: 20
+clip_grad_norm: null
+reproducibility: true
+show_progress: true
+checkpoint_dir: ./saved
+
+# LightSANs recommends roughly 0.1 * MAX_ITEM_LIST_LENGTH interests.
+k_interests: 20
+n_layers: 2
+n_heads: 2
+hidden_size: 64
+inner_size: 256
+hidden_dropout_prob: 0.5
+attn_dropout_prob: 0.5
+hidden_act: gelu
+layer_norm_eps: 1.0e-12
+initializer_range: 0.02
+loss_type: CE

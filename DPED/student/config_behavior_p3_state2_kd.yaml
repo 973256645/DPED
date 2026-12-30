@@ -1,0 +1,65 @@
+# Release preset aligned to the manuscript. See docs/PROVENANCE.md.
+gpu_id: '0'
+log_wandb: false
+hidden_size: 64
+num_layers: 1
+dropout_prob: 0.2
+loss_type: CE
+d_state: 32
+d_conv: 4
+expand: 2
+dataset: mbht_taobao
+data_path: ./dataset/
+ITEM_LIST_LENGTH_FIELD: item_length
+LIST_SUFFIX: _list
+MAX_ITEM_LIST_LENGTH: 199
+BEHAVIOR_SEQ_FIELD: item_type_list
+USER_ID_FIELD: session_id
+ITEM_ID_FIELD: item_id
+load_col:
+  inter:
+  - session_id
+  - item_id_list
+  - item_type_list
+  - item_id
+alias_of_item_id:
+- item_id_list
+benchmark_filename:
+- train
+- valid
+- test
+epochs: 100
+train_batch_size: 2048
+learner: adam
+learning_rate: 0.001
+eval_step: 1
+stopping_step: 5
+train_neg_sample_args: null
+metrics:
+- Hit
+- NDCG
+- MRR
+valid_metric: NDCG@10
+eval_batch_size: 1024
+weight_decay: 0.0
+topk:
+- 10
+eval_args:
+  order: TO
+  mode: full
+seed: 2020
+behavior_state_scale: 0.1
+delta_scale: 0.1
+transition_scale: 0.1
+transition_write_epsilon: 0.1
+kd_enabled: true
+teacher_topk_path: ./teacher_logits/MBHT_top100_tmall_beh_train_seed2020.pt
+kd_topk: 100
+kd_temperature: 2.0
+kd_weight: 0.5
+kd_validate_targets: true
+clip_grad_norm:
+  max_norm: 5.0
+  norm_type: 2
+metric_decimal_place: 12
+valid_metric_bigger: true
